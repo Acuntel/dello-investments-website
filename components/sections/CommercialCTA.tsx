@@ -9,10 +9,10 @@ export default function CommercialCTA() {
   return (
     <section
       id="property-form"
-      className="relative scroll-mt-20 overflow-hidden bg-navy"
+      className="relative scroll-mt-20 overflow-hidden bg-steel"
     >
       <div
-        className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-steel/40 blur-3xl"
+        className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-navy/30 blur-3xl"
         aria-hidden
       />
       <div className="container-custom relative section-padding">
