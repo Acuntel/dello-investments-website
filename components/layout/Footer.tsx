@@ -123,37 +123,38 @@ export default function Footer({ logo }: { logo: Record<Locale, ImageMeta> }) {
               {t.footer.hours}
             </li>
           </ul>
+
+          {/* Licences, credits and copyright sit under Contact so the footer
+              reads as one block (Karen, 29 November 2026). White artwork on
+              transparency: only works on this dark footer. */}
+          <div className="mt-8 flex flex-col gap-2 text-xs leading-relaxed text-white/50">
+            <Image
+              src="/images/realtor-logo-white.webp"
+              alt="REALTOR®"
+              width={96}
+              height={96}
+              className="mb-2 h-16 w-16"
+            />
+            <p>{t.footer.certsLine}</p>
+            <p>
+              Bungalow photography by{" "}
+              <a
+                href="https://www.flickr.com/photos/48922763@N04/34087296956"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline transition-colors hover:text-mist"
+              >
+                Cragin Spring
+              </a>{" "}
+              (CC BY 2.0).
+            </p>
+            <p>
+              © {new Date().getFullYear()} Dello Investments. {t.footer.rights}
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-custom flex flex-col gap-2 py-6 text-xs text-white/50">
-          {/* White artwork on transparency: only works on this dark footer. */}
-          <Image
-            src="/images/realtor-logo-white.webp"
-            alt="REALTOR®"
-            width={96}
-            height={96}
-            className="mb-2 h-24 w-24"
-          />
-          <p>{t.footer.certsLine}</p>
-          <p>
-            Bungalow photography by{" "}
-            <a
-              href="https://www.flickr.com/photos/48922763@N04/34087296956"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline transition-colors hover:text-mist"
-            >
-              Cragin Spring
-            </a>{" "}
-            (CC BY 2.0).
-          </p>
-          <p>
-            © {new Date().getFullYear()} Dello Investments. {t.footer.rights}
-          </p>
-        </div>
-      </div>
     </footer>
   );
 }
