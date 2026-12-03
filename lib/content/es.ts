@@ -274,7 +274,7 @@ export const es: SiteDict = {
   step2: {
     inviteTitle: "¿Quiere su oferta sin una cita?",
     inviteBody:
-      "Mándenos unas fotos y conteste unas preguntas rápidas. Le enviaremos una oferta en efectivo por escrito dentro de 24 horas. Recibe su número sin que nadie vaya a su casa.",
+      "Mándenos unas fotos y conteste unas preguntas rápidas. Le enviaremos una oferta en efectivo por escrito dentro de 24 horas. Recibe su oferta sin que nadie vaya a su casa.",
     inviteYes: "Agregar fotos y datos",
     inviteNo: "No, gracias, solo llámenme",
     notThere: "¿No está en la casa ahora?",
