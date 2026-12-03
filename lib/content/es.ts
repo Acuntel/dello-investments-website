@@ -264,7 +264,7 @@ export const es: SiteDict = {
     successBody: "Le llamaremos o le enviaremos un texto pronto, dentro de 24 horas como máximo.",
     offerTitle: "Reciba una oferta en efectivo en 24 horas. Sin cita.",
     offerSubtitle:
-      "Mándenos unas fotos, y nadie tiene que ir a la casa para darle un número.",
+      "Solo mándenos unas fotos. Podemos darle un número sin ir a su casa.",
     errorGeneric: "Algo salió mal. Intente de nuevo o llámenos directamente.",
     required: "Este campo es obligatorio.",
     invalidEmail: "Ingrese un correo electrónico válido.",
@@ -274,7 +274,7 @@ export const es: SiteDict = {
   step2: {
     inviteTitle: "¿Quiere su oferta sin una cita?",
     inviteBody:
-      "Mándenos unas fotos y conteste unas preguntas rápidas. Le enviaremos una oferta en efectivo por escrito dentro de 24 horas. Nadie tiene que ir a la casa para darle su número.",
+      "Mándenos unas fotos y conteste unas preguntas rápidas. Le enviaremos una oferta en efectivo por escrito dentro de 24 horas. Recibe su número sin que nadie vaya a su casa.",
     inviteYes: "Agregar fotos y datos",
     inviteNo: "No, gracias, solo llámenme",
     notThere: "¿No está en la casa ahora?",
@@ -292,7 +292,7 @@ export const es: SiteDict = {
     qCondition: "¿En qué condición está?",
     conditions: ["Lista para vivir", "Necesita algo de trabajo", "Necesita mucho trabajo", "No se puede vivir ahí"],
     qOccupancy: "¿Alguien vive ahí?",
-    occupancies: ["Usted", "Inquilinos", "Familia", "Nadie (vacía)"],
+    occupancies: ["Usted", "Inquilinos", "Familia", "Nadie (vacía)", "Otra persona o desconocido"],
     qListed: "¿Está a la venta con un agente de bienes raíces ahora?",
     yesNo: ["Sí", "No"],
     qBasement: "¿Sótano?",
@@ -305,7 +305,7 @@ export const es: SiteDict = {
     notesPlaceholder: "Una reparación grande, impuestos atrasados, un inquilino, una herencia, lo que sea",
     photosTitle: "Fotos (opcional, hasta 15)",
     dontClean:
-      "No limpie ni arregle nada. Muéstrenos la casa como está, con daños incluidos. Así le podemos dar un mejor número.",
+      "No limpie ni arregle nada. Muéstrenos la casa como está, con daños incluidos. Así le podemos dar un número más exacto.",
     helpfulLabel: "Las fotos que más nos ayudan:",
     helpful:
       "Frente de la casa · Parte de atrás · Cocina · Cada baño · Sótano · Calefacción o caldera · Calentador de agua · Panel eléctrico · Cualquier daño (goteras, manchas de agua, grietas)",

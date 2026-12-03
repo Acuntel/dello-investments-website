@@ -264,6 +264,7 @@ function Step2Block({ lead, passcode }: { lead: Lead; passcode: string }) {
   const flags = [
     s.listed === "Yes" && "⚠️ Listed with an agent",
     s.occupancy === "Tenants" && "Tenant-occupied",
+    s.occupancy === "Other or unknown occupant" && "⚠️ Unknown occupant",
     s.timeline === "As soon as possible" && "Wants to sell ASAP",
     s.videoCall && "📹 Wants a video call",
     s.mayText && "📱 May text photos",

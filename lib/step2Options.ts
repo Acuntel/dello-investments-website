@@ -5,7 +5,7 @@
 export const STEP2_OPTIONS = {
   propertyType: ["House", "2-flat", "3-flat", "4-flat", "5+ units", "Other"],
   condition: ["Move-in ready", "Needs some work", "Needs a lot of work", "Not livable"],
-  occupancy: ["You", "Tenants", "Family", "Nobody (vacant)"],
+  occupancy: ["You", "Tenants", "Family", "Nobody (vacant)", "Other or unknown occupant"],
   listed: ["Yes", "No"],
   basement: ["Finished", "Unfinished", "None"],
   timeline: ["As soon as possible", "30 days", "60 to 90 days", "Just looking at options"],

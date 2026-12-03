@@ -115,7 +115,10 @@ export async function POST(req: NextRequest) {
             photoCount: photos.length,
           },
         };
-        await saveLead(key.path, next);
+        if (!(await saveLead(key.path, next))) {
+          console.error("Step 2: could not save answers for lead", lead.id);
+          return NextResponse.json({ error: "save-failed" }, { status: 502 });
+        }
         await markFunnel("done", lead.id);
         if (photos.length) await markFunnel("photos", lead.id);
         await notify(next, adminUrl, "full");

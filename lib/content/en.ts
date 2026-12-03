@@ -261,7 +261,7 @@ export const en: SiteDict = {
     successBody: "We will call or text you soon, within 24 hours at most.",
     offerTitle: "Get a cash offer in 24 hours. No appointment needed.",
     offerSubtitle:
-      "Send a few photos, and no one has to come to the house to give you a number.",
+      "Just send a few photos. We can give you a number without coming by your house.",
     errorGeneric: "Something went wrong. Please try again or call us directly.",
     required: "This field is required.",
     invalidEmail: "Please enter a valid email address.",
@@ -271,7 +271,7 @@ export const en: SiteDict = {
   step2: {
     inviteTitle: "Want your offer without an appointment?",
     inviteBody:
-      "Send a few photos and answer a few quick questions. We will send you a written cash offer within 24 hours. No one has to come to the house to get your number.",
+      "Send a few photos and answer a few quick questions. We will send you a written cash offer within 24 hours. You get your number without anyone coming by your house.",
     inviteYes: "Add photos and details",
     inviteNo: "No thanks, just call me",
     notThere: "Not at the house right now?",
@@ -289,7 +289,7 @@ export const en: SiteDict = {
     qCondition: "What shape is it in?",
     conditions: ["Move-in ready", "Needs some work", "Needs a lot of work", "Not livable"],
     qOccupancy: "Is anyone living there?",
-    occupancies: ["You", "Tenants", "Family", "Nobody (vacant)"],
+    occupancies: ["You", "Tenants", "Family", "Nobody (vacant)", "Other or unknown occupant"],
     qListed: "Is it listed with a real estate agent right now?",
     yesNo: ["Yes", "No"],
     qBasement: "Basement?",
@@ -302,7 +302,7 @@ export const en: SiteDict = {
     notesPlaceholder: "A big repair, back taxes, a tenant, an estate, anything",
     photosTitle: "Photos (optional, up to 15)",
     dontClean:
-      "Don't clean or fix anything. Show us the house as it is, damage included. It helps us give you a better number.",
+      "Don't clean or fix anything. Show us the house as it is, damage included. It helps us give you a more accurate number.",
     helpfulLabel: "Photos that help us most:",
     helpful:
       "Front of the house · Back of the house · Kitchen · Each bathroom · Basement · Furnace or boiler · Water heater · Electrical panel · Any damage (roof leaks, water stains, cracks)",

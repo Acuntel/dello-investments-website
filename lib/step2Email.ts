@@ -22,6 +22,7 @@ function flags(lead: Lead): string[] {
   const out: string[] = [];
   if (s.listed === "Yes") out.push("⚠️ Listed with an agent");
   if (s.occupancy === "Tenants") out.push("Tenant-occupied");
+  if (s.occupancy === "Other or unknown occupant") out.push("⚠️ Unknown occupant");
   if (s.timeline === "As soon as possible") out.push("Wants to sell ASAP");
   if (s.videoCall) out.push("📹 Wants a video call");
   if (s.mayText) out.push("📱 May text photos");
