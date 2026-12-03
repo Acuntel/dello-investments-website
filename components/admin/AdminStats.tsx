@@ -13,7 +13,50 @@ type Stats = {
   topPages?: NamedCount[];
   referrers?: NamedCount[];
   countries?: NamedCount[];
+  funnel?: { month: Funnel; allTime: Funnel } | null;
 };
+type Funnel = { offered: number; started: number; done: number; photos: number };
+
+// Step 1 → Step 2 started → Step 2 done → sent photos (the 24-hour photo offer).
+function FunnelCard({ funnel }: { funnel?: Stats["funnel"] }) {
+  if (!funnel) return null;
+  const rows: [string, keyof Funnel][] = [
+    ["Step 1 sent", "offered"],
+    ["Step 2 started", "started"],
+    ["Step 2 done", "done"],
+    ["Sent photos", "photos"],
+  ];
+  const share = (n: number, of: number) => (of > 0 ? ` (${Math.round((n / of) * 100)}%)` : "");
+  return (
+    <section className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
+      <h3 className="font-heading text-lg text-navy">Photo offer: who goes on to Step 2</h3>
+      <p className="mt-1 text-sm text-muted">Cash-offer form only. Counting started when Step 2 went live.</p>
+      <div className="mt-5 grid gap-6 sm:grid-cols-2">
+        {(["month", "allTime"] as const).map((k) => (
+          <div key={k}>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mist-ink">
+              {k === "month" ? "Last 28 days" : "Since launch"}
+            </p>
+            <ol className="mt-3 flex flex-col gap-2">
+              {rows.map(([label, key], i) => (
+                <li key={key} className="flex items-baseline justify-between gap-4 text-sm">
+                  <span className="text-ink">
+                    {i > 0 ? "→ " : ""}
+                    {label}
+                  </span>
+                  <span className="tabular-nums text-navy">
+                    <strong>{funnel[k][key]}</strong>
+                    <span className="text-muted">{i > 0 ? share(funnel[k][key], funnel[k].offered) : ""}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function Tile({
   label,
@@ -112,6 +155,7 @@ export default function AdminStats({ passcode }: { passcode: string }) {
           <Tile label="Enquiries, last 28 days" value={String(l.month)} />
           <Tile label="Enquiries, all time" value={String(l.allTime)} />
         </div>
+        <FunnelCard funnel={stats.funnel} />
         <p className="max-w-xl text-sm leading-relaxed text-muted">
           Visitor counting is not switched on for this site yet. Once it is,
           this page also fills in how many people came by, what they read, and
@@ -171,6 +215,8 @@ export default function AdminStats({ passcode }: { passcode: string }) {
           />
         </div>
       </div>
+
+      <FunnelCard funnel={stats.funnel} />
 
       <Bars
         title="What people read most (last 28 days)"

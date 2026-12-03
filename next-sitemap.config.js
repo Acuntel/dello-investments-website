@@ -14,7 +14,7 @@ module.exports = {
   generateIndexSitemap: false,
   changefreq: "weekly",
   priority: 0.7,
-  exclude: ["/api/*", "/admin", "/admin/*", "/review"],
+  exclude: ["/api/*", "/admin", "/admin/*", "/review", "/contact/photos", "/es/contact/photos"],
   robotsTxtOptions: {
     policies: [
       { userAgent: "*", allow: "/", disallow: ["/admin"] },

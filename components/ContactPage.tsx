@@ -39,7 +39,7 @@ export default function ContactPage({ locale }: { locale: Locale }) {
           variant="fade-up"
           className="rounded-2xl bg-white p-7 shadow-lift sm:p-10 lg:col-span-3"
         >
-          <ContactForm t={c} />
+          <ContactForm t={c} s={t.step2} lang={locale} />
         </Reveal>
 
         <Reveal
