@@ -1,4 +1,5 @@
 import { cache } from "react";
+import "./blobToken";
 import { del, get, list, put } from "@vercel/blob";
 import { DEFAULT_BUSINESS, emptyOverrides } from "./defaults";
 import type { Overrides } from "./types";

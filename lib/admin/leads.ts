@@ -1,3 +1,4 @@
+import "./blobToken";
 import { get, list, put } from "@vercel/blob";
 import type { Lead } from "./types";
 
