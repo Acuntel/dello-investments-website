@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useRef, useEffect, FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import type { SiteDict } from "@/lib/content/types";
 import { attribution, countEvent } from "@/lib/leadTracking";
+import { getTurnstileToken, loadTurnstile } from "@/lib/turnstileClient";
 
 // Localized cash-offer form. Includes a honeypot ("company") that stays
 // invisible to humans; the API silently accepts bot submissions that fill it.
@@ -20,6 +21,11 @@ export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle",
   );
+
+  const turnstileContainer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    loadTurnstile();
+  }, []);
 
   function set(field: keyof typeof values) {
     return (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -43,10 +49,19 @@ export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
 
     setStatus("sending");
     try {
+      // Null when Turnstile is not configured; the API only asks for a token
+      // once its secret is set.
+      const turnstileToken = await getTurnstileToken(
+        turnstileContainer.current,
+      );
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, ...attribution() }),
+        body: JSON.stringify({
+          ...values,
+          ...attribution(),
+          ...(turnstileToken && { turnstileToken }),
+        }),
       });
       if (!res.ok) throw new Error("failed");
       countEvent("form-submit");
@@ -165,6 +180,7 @@ export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
         onChange={set("message")}
         className="w-full resize-y rounded-lg border border-mist px-4 py-3.5 text-base outline-none transition-colors focus:border-mist"
       />
+      <div ref={turnstileContainer} />
       {status === "error" && (
         <p role="alert" className="text-sm text-red-600">
           {t.errorGeneric}

@@ -13,7 +13,12 @@ const PRIMARY_FROM =
   process.env.LEAD_FROM_EMAIL ?? "Dello Website <website@delloinvestments.com>";
 const PRIMARY_TO = process.env.LEAD_TO_EMAIL ?? "leads@delloinvestments.com";
 const FALLBACK_FROM = "Dello Website <onboarding@resend.dev>";
-const FALLBACK_TO = "bradyschwartz25@gmail.com";
+// Karen's call, 4 December 2026: the backup goes to Alexa, not the original
+// developer. Resend's built-in sender only delivers to the email address the
+// Resend account is registered to, so this backup works once the Resend
+// account is under alexa@delloinvestments.com (or the domain is verified,
+// which makes the primary path work and this one rarely needed).
+const FALLBACK_TO = "alexa@delloinvestments.com";
 
 type LeadEmail = {
   subject: string;
