@@ -78,7 +78,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error:
-          "This site has no storage connected yet, so changes cannot be saved. Ask Brady to finish the setup.",
+          "This site has no storage connected yet, so changes cannot be saved. Connect the dello-content Blob store to this project in Vercel, then redeploy.",
       },
       { status: 503 },
     );

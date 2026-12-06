@@ -6,6 +6,11 @@ import { MessageCircle, X, ArrowUp, Phone, Loader2 } from "lucide-react";
 import { CONTACT } from "@/lib/constants";
 import { attribution, countEvent } from "@/lib/leadTracking";
 import {
+  getTurnstileToken,
+  loadTurnstile,
+  turnstileEnabled,
+} from "@/lib/turnstileClient";
+import {
   CHAT_LOCALES,
   CHAT_STRINGS,
   ChatLocale,
@@ -22,17 +27,6 @@ interface LeadInfo {
   phone: string;
 }
 type WidgetState = "closed" | "lead-form" | "chatting";
-
-declare global {
-  interface Window {
-    turnstile?: {
-      render: (el: HTMLElement, opts: Record<string, unknown>) => string;
-      reset: (id: string) => void;
-    };
-  }
-}
-
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 export default function ChatWidget() {
   const pathname = usePathname();
@@ -52,7 +46,6 @@ export default function ChatWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const turnstileContainer = useRef<HTMLDivElement>(null);
-  const turnstileWidgetId = useRef<string | null>(null);
   const sessionTokenRef = useRef<string | null>(null);
   const messagesRef = useRef<Message[]>([]);
   messagesRef.current = messages;
@@ -79,61 +72,10 @@ export default function ChatWidget() {
   }, [messages]);
 
   // ---- Turnstile (lazy; widget works with no keys configured) ----
-  function ensureTurnstileScript() {
-    if (!TURNSTILE_SITE_KEY) return;
-    if (document.getElementById("cf-turnstile-script")) return;
-    const script = document.createElement("script");
-    script.id = "cf-turnstile-script";
-    script.src =
-      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.async = true;
-    document.head.appendChild(script);
-  }
-
-  function runTurnstile(): Promise<string | null> {
-    return new Promise((resolve) => {
-      if (!TURNSTILE_SITE_KEY || !turnstileContainer.current) {
-        resolve(null);
-        return;
-      }
-      // Safety net: a stuck challenge never hangs a send.
-      const timeout = setTimeout(() => resolve(null), 15000);
-      const tryRender = () => {
-        if (!window.turnstile || !turnstileContainer.current) {
-          setTimeout(tryRender, 250);
-          return;
-        }
-        if (turnstileWidgetId.current !== null) {
-          window.turnstile.reset(turnstileWidgetId.current);
-        }
-        turnstileWidgetId.current = window.turnstile.render(
-          turnstileContainer.current,
-          {
-            sitekey: TURNSTILE_SITE_KEY,
-            size: "invisible",
-            callback: (token: string) => {
-              clearTimeout(timeout);
-              resolve(token);
-            },
-            "error-callback": () => {
-              clearTimeout(timeout);
-              resolve(null);
-            },
-            "expired-callback": () => {
-              clearTimeout(timeout);
-              resolve(null);
-            },
-          },
-        );
-      };
-      tryRender();
-    });
-  }
-
   async function getSessionToken(): Promise<string | null> {
     if (sessionTokenRef.current) return sessionTokenRef.current;
-    if (!TURNSTILE_SITE_KEY) return null;
-    const turnstileToken = await runTurnstile();
+    if (!turnstileEnabled) return null;
+    const turnstileToken = await getTurnstileToken(turnstileContainer.current);
     if (!turnstileToken) return null;
     try {
       const res = await fetch("/api/chat/session", {
@@ -274,7 +216,7 @@ export default function ChatWidget() {
   function openWidget() {
     setShowBubble(false);
     sessionStorage.setItem("dello-chat-dismissed", "1");
-    ensureTurnstileScript();
+    loadTurnstile();
     setState(messages.length > 0 ? "chatting" : "lead-form");
   }
 
@@ -283,7 +225,7 @@ export default function ChatWidget() {
 
   return (
     <div className="fixed bottom-5 right-4 z-50 sm:right-6">
-      <div ref={turnstileContainer} className="hidden" />
+      <div ref={turnstileContainer} />
 
       {/* Proactive bubble */}
       {showBubble && state === "closed" && (
