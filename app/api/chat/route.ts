@@ -229,7 +229,16 @@ export async function POST(req: NextRequest) {
           label: "primary" | "backup",
         ): Promise<boolean> => {
           try {
-            const client = new Anthropic({ apiKey });
+            // Keys made in the Claude Console that are not tied to a
+            // workspace need the workspace named on every request.
+            // ANTHROPIC_WORKSPACE_ID (wrkspc_...) does that; unset, nothing changes.
+            const workspaceId = process.env.ANTHROPIC_WORKSPACE_ID;
+            const client = new Anthropic({
+              apiKey,
+              ...(workspaceId && {
+                defaultHeaders: { "anthropic-workspace-id": workspaceId },
+              }),
+            });
             const stream = await client.messages.stream(streamParams);
             for await (const event of stream) {
               if (
