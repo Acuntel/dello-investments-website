@@ -13,7 +13,11 @@ const PRIMARY_FROM =
   process.env.LEAD_FROM_EMAIL ?? "Dello Website <website@delloinvestments.com>";
 const PRIMARY_TO = process.env.LEAD_TO_EMAIL ?? "leads@delloinvestments.com";
 const FALLBACK_FROM = "Dello Website <onboarding@resend.dev>";
-const FALLBACK_TO = "bradyschwartz25@gmail.com";
+// Backup only: used if the normal send fails. Resend's built-in sender can
+// only deliver to the address the Resend account is registered to, so this
+// must stay the Resend login (Karen, 7 December 2026). Day-to-day leads go to
+// LEAD_TO_EMAIL above.
+const FALLBACK_TO = "karen@delloinvestments.com";
 
 type LeadEmail = {
   subject: string;

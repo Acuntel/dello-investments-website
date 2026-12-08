@@ -41,8 +41,14 @@ Contact form: honeypot field + Turnstile-ready + length caps + HTML-escaped emai
 | `ANTHROPIC_API_KEY_BACKUP`                                | Optional failover key                                           |
 | `ANTHROPIC_MODEL`                                         | Optional override (default `claude-haiku-4-5-20251001`)         |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile (auto-hardens chat + form)                 |
-| `KV_REST_API_URL` / `KV_REST_API_TOKEN`                   | Upstash, distributed daily limits                              |
-| `RESEND_API_KEY`                                          | Contact-form + chat-lead emails, routed to leads@delloinvestments.com (the public contact address shown on the site is connect@delloinvestments.com) |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash, distributed daily limits (`KV_REST_API_*` also works and wins if both are set) |
+| `RESEND_API_KEY` | Contact-form + chat-lead emails |
+| `LEAD_FROM_EMAIL` / `LEAD_TO_EMAIL` | Optional. Sender (must be on a domain verified in the same Resend account; default `website@delloinvestments.com`) and recipient (default `leads@delloinvestments.com`) |
+| `ADMIN_PASSCODE` | Passcode for /admin |
+| `BLOB_READ_WRITE_TOKEN` | Set by connecting the `dello-content` Blob store; holds admin edits and leads |
+| `BLOB_TOKEN_FALLBACK` | Same token as a plain variable, used only if `BLOB_READ_WRITE_TOKEN` is missing. Delete it once the store is connected in the final Vercel team |
+| `GC_SITE` / `GC_TOKEN` / `GC_SINCE` | GoatCounter visitor counts in /admin (site code, read-statistics token, site creation time in RFC3339 UTC) |
+| `GHL_WEBHOOK_URL` | Optional GoHighLevel webhook for leads |
 
 Without any of these the site still builds and runs: chat shows a friendly "call us" fallback, forms log to console.
 

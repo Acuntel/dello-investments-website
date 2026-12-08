@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useRef, useEffect, FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { attribution, countEvent } from "@/lib/leadTracking";
+import { getTurnstileToken, loadTurnstile } from "@/lib/turnstileClient";
 
 // The commercial property form on /sell-commercial-property/. Labels, options
 // and the thank-you line are Karen's final copy, word for word. It posts to the
@@ -41,6 +42,11 @@ export default function CommercialForm() {
     "idle",
   );
 
+  const turnstileContainer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    loadTurnstile();
+  }, []);
+
   function set(field: keyof typeof values) {
     return (
       e: React.ChangeEvent<
@@ -67,6 +73,11 @@ export default function CommercialForm() {
 
     setStatus("sending");
     try {
+      // Null when Turnstile is not configured; the API only asks for a token
+      // once its secret is set.
+      const turnstileToken = await getTurnstileToken(
+        turnstileContainer.current,
+      );
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -74,6 +85,7 @@ export default function CommercialForm() {
           ...values,
           kind: "commercial",
           ...attribution(),
+          ...(turnstileToken && { turnstileToken }),
         }),
       });
       if (!res.ok) throw new Error("failed");
@@ -263,6 +275,7 @@ export default function CommercialForm() {
         />,
         "Optional",
       )}
+      <div ref={turnstileContainer} />
       {status === "error" && (
         <p role="alert" className="text-sm text-red-600">
           Something went wrong. Please try again or call us directly.
