@@ -168,6 +168,7 @@ export function Step2Form({
       <Chips label={t.qCondition} field="condition" labels={t.conditions} value={a.condition} onPick={set("condition")} />
       <Chips label={t.qOccupancy} field="occupancy" labels={t.occupancies} value={a.occupancy} onPick={set("occupancy")} />
       <Chips label={t.qListed} field="listed" labels={t.yesNo} value={a.listed} onPick={set("listed")} />
+      <Chips label={t.qWholesaler} field="wholesaler" labels={t.yesNo} value={a.wholesaler} onPick={set("wholesaler")} />
       <Chips label={t.qBasement} field="basement" labels={t.basements} value={a.basement} onPick={set("basement")} />
       <Chips label={t.qTimeline} field="timeline" labels={t.timelines} value={a.timeline} onPick={set("timeline")} />
       <Chips label={t.qBestTime} field="bestTime" labels={t.bestTimes} value={a.bestTime} onPick={set("bestTime")} />

@@ -21,6 +21,7 @@ function flags(lead: Lead): string[] {
   const s = lead.step2 ?? {};
   const out: string[] = [];
   if (s.listed === "Yes") out.push("⚠️ Listed with an agent");
+  if (s.wholesaler === "Yes") out.push("⚠️ Wholesaler");
   if (s.occupancy === "Tenants") out.push("Tenant-occupied");
   if (s.occupancy === "Other or unknown occupant") out.push("⚠️ Unknown occupant");
   if (s.timeline === "As soon as possible") out.push("Wants to sell ASAP");
@@ -55,6 +56,7 @@ export function step2Html(lead: Lead, adminUrl: string, kind: ProfileKind): stri
     ${row("Condition", s.condition)}
     ${row("Who lives there", s.occupancy)}
     ${row("Listed with an agent", s.listed)}
+    ${row("Wholesaler", s.wholesaler)}
     ${row("Timeline", s.timeline)}
     <h3 style="margin:16px 0 4px">Anything we should know</h3>
     <p style="margin:4px 0;white-space:pre-wrap">${esc(s.notes || "Nothing added")}</p>

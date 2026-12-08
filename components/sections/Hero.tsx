@@ -4,6 +4,7 @@ import { Star } from "lucide-react";
 import type { SiteDict } from "@/lib/content/types";
 import { localePrefix, type Locale } from "@/lib/content";
 import type { ImageMeta } from "@/lib/admin/types";
+import { CONTACT } from "@/lib/constants";
 
 export default function Hero({
   t,
@@ -38,9 +39,28 @@ export default function Hero({
             <em className="italic text-mist">{t.hero.titleAccent}</em>{" "}
             {t.hero.titleTail}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-            {t.hero.subtitle}
-          </p>
+          {/* A line break in the subtitle starts a new, spaced line. The phone
+              number in it becomes a tap-to-call link. */}
+          {t.hero.subtitle.split("\n").map((line, i) => (
+            <p
+              key={i}
+              className={`${i === 0 ? "mt-6" : "mt-3"} max-w-xl text-lg leading-relaxed text-white/75`}
+            >
+              {line.split(CONTACT.phone).map((part, j) => (
+                <span key={j}>
+                  {j > 0 && (
+                    <a
+                      href={CONTACT.phoneHref}
+                      className="font-semibold text-white underline decoration-mist underline-offset-4 hover:text-mist"
+                    >
+                      {CONTACT.phone}
+                    </a>
+                  )}
+                  {part}
+                </span>
+              ))}
+            </p>
+          ))}
           <ul className="mt-6 space-y-2.5">
             {t.hero.bullets.map((bullet) => (
               <li

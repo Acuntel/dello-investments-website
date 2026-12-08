@@ -141,6 +141,7 @@ export interface SiteDict {
     qOccupancy: string;
     occupancies: string[];
     qListed: string;
+    qWholesaler: string;
     yesNo: string[];
     qBasement: string;
     basements: string[];

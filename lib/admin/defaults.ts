@@ -100,34 +100,23 @@ const DEFAULT_SEO: Record<string, SeoOverride> = {
     title:
       "We Buy Houses Chicago for Cash | Offer in 24 Hours",
     description:
-      "We buy houses in Chicago for cash, any condition. Woman-owned, with a licensed broker and GC. Fair offer within 24 hours of a walkthrough, close in as little as 7 days. No repairs, no fees.",
+      "Sell your Chicago house as-is. Send a few photos for a written cash offer in 24 hours, no appointment needed. No repairs, no commissions. (312) 975-5557",
   },
   "es:home": {
     title:
       "Compramos Casas en Chicago al Contado | Oferta en 24 Horas",
     description:
-      "Compramos casas en Chicago al contado, en cualquier condición. Empresa de mujeres. Oferta justa en 24 horas tras la visita, cierre en tan solo 7 días, sin reparaciones.",
-  },
-  "pl:home": {
-    title:
-      "Skup Domów w Chicago za Gotówkę | Oferta w 24 Godziny | Dello Investments",
-    description:
-      "Skup domów w Chicago, firma prowadzona przez kobiety. Uczciwe oferty w 24 godziny po obejrzeniu domu, finalizacja nawet w 7 dni. Każdy stan, wszystkie 77 dzielnic. Bez remontów, bez prowizji, bez kosztów zamknięcia (poza własnym prawnikiem).",
+      "Envíe unas fotos y reciba una oferta en efectivo por escrito en 24 horas. Sin cita, sin reparaciones, sin comisiones. Llame o escriba al (312) 975-5557.",
   },
   "en:contact": {
     title: "Get Your Free Cash Offer | Dello Investments",
     description:
-      "Tell us about your Chicago property and get a fair, written cash offer within 24 hours of a walkthrough. Call or text (312) 975-5557, open 7 days a week, or use the form below.",
+      "Tell us about your Chicago property, send a few photos, and get a written cash offer within 24 hours. No appointment needed. Call or text (312) 975-5557, 7 days a week.",
   },
   "es:contact": {
     title: "Obtenga Su Oferta Gratis en Efectivo | Dello Investments",
     description:
-      "Cuéntenos sobre su propiedad en Chicago y reciba una oferta justa por escrito en 24 horas tras la visita. Llame o envíe texto al (312) 975-5557, abierto los 7 días.",
-  },
-  "pl:contact": {
-    title: "Otrzymaj Bezpłatną Ofertę Gotówkową | Dello Investments",
-    description:
-      "Opowiedz nam o swojej nieruchomości w Chicago i otrzymaj uczciwą, pisemną ofertę w 24 godziny po obejrzeniu domu. Zadzwoń lub napisz: (312) 975-5557, otwarte 7 dni w tygodniu.",
+      "Cuéntenos sobre su propiedad en Chicago, envíe unas fotos y reciba una oferta en efectivo por escrito en 24 horas. Sin cita. Llame o envíe texto al (312) 975-5557.",
   },
 };
 
@@ -239,7 +228,7 @@ export function defaultAlt(id: string, locale: Locale): string {
 export const DEFAULT_BUSINESS: BusinessInfo = {
   name: "Dello Investments",
   description:
-    "Woman-owned, veteran-owned cash home buyer serving all 77 Chicago neighborhoods and Cook County suburbs. Fair cash offers within 24 hours of a walkthrough, closings in as little as 7 days, any condition, no repairs, no commissions, no closing costs (you only pay your own attorney).",
+    "Woman-owned, veteran-owned cash home buyer serving all 77 Chicago neighborhoods and Cook County suburbs. Written cash offers within 24 hours from a few photos, no appointment needed, closings in as little as 7 days, any condition, no repairs, no commissions, no closing costs (you only pay your own attorney).",
   telephone: "+13129755557",
   email: CONTACT.email,
   streetAddress: "",
