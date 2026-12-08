@@ -100,13 +100,13 @@ const DEFAULT_SEO: Record<string, SeoOverride> = {
     title:
       "We Buy Houses Chicago for Cash | Offer in 24 Hours",
     description:
-      "We buy houses in Chicago for cash, any condition. Woman-owned, with a licensed broker and GC. Fair offer within 24 hours of a walkthrough, close in as little as 7 days. No repairs, no fees.",
+      "Sell your Chicago house as-is. Send a few photos for a written cash offer in 24 hours, no appointment needed. No repairs, no commissions. (312) 975-5557",
   },
   "es:home": {
     title:
       "Compramos Casas en Chicago al Contado | Oferta en 24 Horas",
     description:
-      "Compramos casas en Chicago al contado, en cualquier condición. Empresa de mujeres. Oferta justa en 24 horas tras la visita, cierre en tan solo 7 días, sin reparaciones.",
+      "Envíe unas fotos y reciba una oferta en efectivo por escrito en 24 horas. Sin cita, sin reparaciones, sin comisiones. Llame o escriba al (312) 975-5557.",
   },
   "pl:home": {
     title:
