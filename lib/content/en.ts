@@ -17,7 +17,7 @@ export const en: SiteDict = {
     titleAccent: "Chicago",
     titleTail: "for Cash, Any Condition, Any Situation.",
     subtitle:
-      "Call or text (312) 975-5557, or send a few photos, for a written cash offer within 24 hours. No appointment needed to get your number. No repairs, no commissions, no closing costs (you only pay your own attorney). Close in as little as 7 days.",
+      "Call or text (312) 975-5557, or send a few photos, for a written cash offer within 24 hours. No appointment needed to get your offer.\nNo repairs, no commissions, no closing costs (you only pay your own attorney). Close in as little as 7 days.",
     bullets: [
       "Licensed general contractor: we price repairs from real numbers, not guesses",
       "Licensed Illinois broker: you work with a licensed broker, not a call center",

@@ -38,9 +38,15 @@ export default function Hero({
             <em className="italic text-mist">{t.hero.titleAccent}</em>{" "}
             {t.hero.titleTail}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-            {t.hero.subtitle}
-          </p>
+          {/* A line break in the subtitle starts a new, spaced line. */}
+          {t.hero.subtitle.split("\n").map((line, i) => (
+            <p
+              key={i}
+              className={`${i === 0 ? "mt-6" : "mt-3"} max-w-xl text-lg leading-relaxed text-white/75`}
+            >
+              {line}
+            </p>
+          ))}
           <ul className="mt-6 space-y-2.5">
             {t.hero.bullets.map((bullet) => (
               <li

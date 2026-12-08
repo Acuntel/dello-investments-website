@@ -18,7 +18,7 @@ export const es: SiteDict = {
     titleAccent: "Chicago",
     titleTail: "al Contado, en Cualquier Condición y Situación.",
     subtitle:
-      "Llame o envíe un mensaje de texto al (312) 975-5557, o mándenos unas fotos, para recibir una oferta por escrito en efectivo en 24 horas. No necesita cita para saber su número. Sin reparaciones, sin comisiones, sin costos de cierre (usted solo paga a su propio abogado). Cierre en tan solo 7 días.",
+      "Llame o envíe un mensaje de texto al (312) 975-5557, o mándenos unas fotos, para recibir una oferta por escrito en efectivo en 24 horas. No necesita cita para recibir su oferta.\nSin reparaciones, sin comisiones, sin costos de cierre (usted solo paga a su propio abogado). Cierre en tan solo 7 días.",
     bullets: [
       "Contratista general con licencia: calculamos reparaciones con números reales",
       "Agente de bienes raíces con licencia de Illinois: trabaja con una agente, no un centro de llamadas",

@@ -117,12 +117,12 @@ const DEFAULT_SEO: Record<string, SeoOverride> = {
   "en:contact": {
     title: "Get Your Free Cash Offer | Dello Investments",
     description:
-      "Tell us about your Chicago property and get a fair, written cash offer within 24 hours of a walkthrough. Call or text (312) 975-5557, open 7 days a week, or use the form below.",
+      "Tell us about your Chicago property, send a few photos, and get a written cash offer within 24 hours. No appointment needed. Call or text (312) 975-5557, 7 days a week.",
   },
   "es:contact": {
     title: "Obtenga Su Oferta Gratis en Efectivo | Dello Investments",
     description:
-      "Cuéntenos sobre su propiedad en Chicago y reciba una oferta justa por escrito en 24 horas tras la visita. Llame o envíe texto al (312) 975-5557, abierto los 7 días.",
+      "Cuéntenos sobre su propiedad en Chicago, envíe unas fotos y reciba una oferta en efectivo por escrito en 24 horas. Sin cita. Llame o envíe texto al (312) 975-5557.",
   },
   "pl:contact": {
     title: "Otrzymaj Bezpłatną Ofertę Gotówkową | Dello Investments",
@@ -239,7 +239,7 @@ export function defaultAlt(id: string, locale: Locale): string {
 export const DEFAULT_BUSINESS: BusinessInfo = {
   name: "Dello Investments",
   description:
-    "Woman-owned, veteran-owned cash home buyer serving all 77 Chicago neighborhoods and Cook County suburbs. Fair cash offers within 24 hours of a walkthrough, closings in as little as 7 days, any condition, no repairs, no commissions, no closing costs (you only pay your own attorney).",
+    "Woman-owned, veteran-owned cash home buyer serving all 77 Chicago neighborhoods and Cook County suburbs. Written cash offers within 24 hours from a few photos, no appointment needed, closings in as little as 7 days, any condition, no repairs, no commissions, no closing costs (you only pay your own attorney).",
   telephone: "+13129755557",
   email: CONTACT.email,
   streetAddress: "",
