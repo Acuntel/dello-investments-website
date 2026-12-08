@@ -59,6 +59,9 @@ const nextConfig = {
       // category (Dello are not licensed appraisers) and moved its services
       // under Real estate consultant. The page goes to the inherited page.
       "/estate-appraiser-chicago": "/inherited-property-sales-chicago/",
+      // 2026-12-02: Carrot's Step 2 page did not survive the move and 404s.
+      // Step 2 now lives inside the cash-offer form on /contact/.
+      "/step-2": "/contact/",
     };
     // 2026-07-31, Karen's request: every service/situation page URL carries
     // the city. These are her original Carrot slugs, all indexed by Google,
@@ -117,9 +120,13 @@ const nextConfig = {
               // invisible. Production never gets it.
               `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://gc.zgo.at`,
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: https:",
+              // blob: lets /admin show a seller's photo after fetching it
+              // privately (it never has a public URL to point at).
+              "img-src 'self' data: blob: https:",
               "font-src 'self'",
-              "connect-src 'self' https://www.google-analytics.com https://challenges.cloudflare.com https://*.goatcounter.com",
+              // vercel.com/api/blob + *.blob.vercel-storage.com: Step 2 photos
+              // upload straight from the browser to the private Blob store.
+              "connect-src 'self' https://www.google-analytics.com https://challenges.cloudflare.com https://*.goatcounter.com https://vercel.com https://*.blob.vercel-storage.com",
               "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://maps.google.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",

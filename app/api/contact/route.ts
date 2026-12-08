@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
-import { recordLead } from "@/lib/admin/leads";
+import { leadPath, markFunnel, recordLead } from "@/lib/admin/leads";
+import { mintLeadKey, STEP2_TTL_MS } from "@/lib/leadToken";
 import { sendLeadEmail } from "@/lib/leadEmail";
 import { forwardLeadToGhl } from "@/lib/ghlWebhook";
 
@@ -180,6 +181,15 @@ export async function POST(req: NextRequest) {
     });
     await ghl;
 
+    // Step 2 (the 24-hour photo offer) attaches to THIS lead, never a new one.
+    // Residential form only. The key is signed and expires in 24 hours.
+    if (!commercial) {
+      const token = mintLeadKey(lead.id, leadPath(lead), "form", STEP2_TTL_MS);
+      if (token) {
+        await markFunnel("offered", lead.id);
+        return NextResponse.json({ ok: true, id: lead.id, token });
+      }
+    }
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Contact API error:", error);

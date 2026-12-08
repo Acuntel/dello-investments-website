@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requirePasscode } from "@/lib/admin/auth";
-import { leadCounts } from "@/lib/admin/leads";
+import { funnelCounts, leadCounts } from "@/lib/admin/leads";
 import {
   analyticsConfigured,
   countryNames,
@@ -48,12 +48,24 @@ export async function POST(req: Request) {
   } catch {
     // leave zeros; the tab still renders with a note
   }
+  // Step 2 photo-offer funnel: last 28 days and since it launched.
+  let funnel = null;
+  try {
+    const [month, allTime] = await Promise.all([
+      funnelCounts(windows[1].from),
+      funnelCounts(0),
+    ]);
+    funnel = { month, allTime };
+  } catch {
+    // the funnel card just doesn't show
+  }
 
   if (!analyticsConfigured()) {
     return NextResponse.json(
       {
         analytics: false,
         leads: { week: leads[0], month: leads[1], allTime: leads[2] },
+        funnel,
       },
       { headers: { "Cache-Control": "no-store" } },
     );
@@ -83,6 +95,7 @@ export async function POST(req: Request) {
         topPages: pages.slice(0, 10),
         referrers: referrerNames(refs).slice(0, 8),
         countries: countryNames(countries).slice(0, 6),
+        funnel,
       },
       { headers: { "Cache-Control": "no-store" } },
     );

@@ -1,14 +1,23 @@
 "use client";
 
 import { useState, useRef, useEffect, FormEvent } from "react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import type { SiteDict } from "@/lib/content/types";
 import { attribution, countEvent } from "@/lib/leadTracking";
 import { getTurnstileToken, loadTurnstile } from "@/lib/turnstileClient";
+import Step2 from "./Step2";
 
 // Localized cash-offer form. Includes a honeypot ("company") that stays
 // invisible to humans; the API silently accepts bot submissions that fill it.
-export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
+export default function ContactForm({
+  t,
+  s,
+  lang,
+}: {
+  t: SiteDict["contactPage"];
+  s: SiteDict["step2"];
+  lang: string;
+}) {
   const [values, setValues] = useState({
     name: "",
     phone: "",
@@ -21,6 +30,12 @@ export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle",
   );
+  // Step 1 hands back the lead id and a signed key so Step 2 attaches to the
+  // same lead. Missing (storage off, or the honeypot tripped) = plain thanks.
+  const [lead, setLead] = useState<{ id: string | null; token: string | null }>({
+    id: null,
+    token: null,
+  });
 
   const turnstileContainer = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -64,6 +79,12 @@ export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
         }),
       });
       if (!res.ok) throw new Error("failed");
+      try {
+        const data = (await res.json()) as { id?: string; token?: string };
+        setLead({ id: data.id ?? null, token: data.token ?? null });
+      } catch {
+        // no Step 2 for this one; the lead itself is already saved
+      }
       countEvent("form-submit");
       setStatus("done");
     } catch {
@@ -73,11 +94,14 @@ export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
 
   if (status === "done") {
     return (
-      <div className="rounded-2xl bg-white p-10 text-center shadow-card">
-        <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-mist" />
-        <h3 className="mb-2 text-2xl">{t.successTitle}</h3>
-        <p className="text-muted">{t.successBody}</p>
-      </div>
+      <Step2
+        c={t}
+        t={s}
+        token={lead.token}
+        leadId={lead.id}
+        hasEmail={!!values.email.trim()}
+        lang={lang}
+      />
     );
   }
 
@@ -88,6 +112,10 @@ export default function ContactForm({ t }: { t: SiteDict["contactPage"] }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      <div className="mb-2">
+        <h2 className="text-2xl sm:text-3xl">{t.offerTitle}</h2>
+        <p className="mt-2 text-muted">{t.offerSubtitle}</p>
+      </div>
       {/* Honeypot, visually hidden, tab-skipped, ignored by real users */}
       <div
         className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"

@@ -41,6 +41,10 @@ export default function AdminEditor({
   onDraftDecision: (restore: boolean) => void;
 }) {
   const [tab, setTab] = useState<TabId>("numbers");
+  // Arriving from a Step 2 email (/admin/?lead=ID) opens straight on Enquiries.
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("lead")) setTab("leads");
+  }, []);
   const [overrides, setOverrides] = useState<Overrides>(live);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Download, Loader2, MessageSquare, FileText } from "lucide-react";
 import type { Lead } from "@/lib/admin/types";
+import LeadPhotos from "./LeadPhotos";
 
 function when(iso: string): string {
   const d = new Date(iso);
@@ -52,6 +53,20 @@ function downloadCsv(leads: Lead[]) {
     "First page",
     "Sent from",
     "Referrer",
+    "Step 2",
+    "Type",
+    "Beds",
+    "Baths",
+    "Condition",
+    "Who lives there",
+    "Listed with agent",
+    "Basement",
+    "Timeline",
+    "Best time",
+    "Anything to know",
+    "Video call",
+    "May text photos",
+    "Photos",
   ];
   const rows = leads.map((l) =>
     [
@@ -70,6 +85,20 @@ function downloadCsv(leads: Lead[]) {
       l.landingPage,
       l.submitPage,
       l.referrer,
+      l.step2?.doneAt ? "Done" : l.step2?.startedAt ? "Started" : "",
+      l.step2?.propertyType,
+      l.step2?.beds,
+      l.step2?.baths,
+      l.step2?.condition,
+      l.step2?.occupancy,
+      l.step2?.listed,
+      l.step2?.basement,
+      l.step2?.timeline,
+      l.step2?.bestTime,
+      l.step2?.notes,
+      l.step2?.videoCall ? "Yes" : "",
+      l.step2?.mayText ? "Yes" : "",
+      l.step2?.photoCount ?? "",
     ]
       .map((v) => csvCell(String(v ?? "")))
       .join(","),
@@ -88,6 +117,16 @@ function downloadCsv(leads: Lead[]) {
 export default function AdminLeads({ passcode }: { passcode: string }) {
   const [leads, setLeads] = useState<Lead[] | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  // The Step 2 email's button opens /admin/?lead=ID: jump to that lead.
+  const [focus, setFocus] = useState("");
+  useEffect(() => {
+    setFocus(new URLSearchParams(location.search).get("lead") ?? "");
+  }, []);
+  useEffect(() => {
+    if (state === "ready" && focus) {
+      document.getElementById(`lead-${focus}`)?.scrollIntoView({ block: "center" });
+    }
+  }, [state, focus]);
 
   useEffect(() => {
     fetch("/api/admin/leads", {
@@ -149,7 +188,8 @@ export default function AdminLeads({ passcode }: { passcode: string }) {
         {leads.map((lead) => (
           <li
             key={lead.id}
-            className="rounded-2xl bg-white p-5 shadow-card sm:p-6"
+            id={`lead-${lead.id}`}
+            className={`rounded-2xl bg-white p-5 shadow-card sm:p-6 ${focus === lead.id ? "ring-2 ring-navy" : ""}`}
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="font-heading text-lg text-navy">
@@ -210,9 +250,65 @@ export default function AdminLeads({ passcode }: { passcode: string }) {
                 {lead.message}
               </p>
             ) : null}
+            <Step2Block lead={lead} passcode={passcode} />
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function Step2Block({ lead, passcode }: { lead: Lead; passcode: string }) {
+  const s = lead.step2;
+  if (!s?.startedAt && !s?.doneAt && !s?.laterLinkSentAt) return null;
+  const flags = [
+    s.listed === "Yes" && "⚠️ Listed with an agent",
+    s.occupancy === "Tenants" && "Tenant-occupied",
+    s.occupancy === "Other or unknown occupant" && "⚠️ Unknown occupant",
+    s.timeline === "As soon as possible" && "Wants to sell ASAP",
+    s.videoCall && "📹 Wants a video call",
+    s.mayText && "📱 May text photos",
+  ].filter(Boolean) as string[];
+  const facts: [string, string | undefined][] = [
+    ["Type", s.propertyType],
+    ["Beds / baths", s.beds || s.baths ? `${s.beds || "?"} / ${s.baths || "?"}` : undefined],
+    ["Condition", s.condition],
+    ["Who lives there", s.occupancy],
+    ["Listed with an agent", s.listed],
+    ["Basement", s.basement],
+    ["Timeline", s.timeline],
+    ["Best time to call", s.bestTime],
+  ];
+  const n = s.photoCount ?? 0;
+  return (
+    <div className="mt-4 rounded-xl bg-mist-light p-4">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mist-ink">
+        Step 2 {s.doneAt ? `done ${when(s.doneAt)}` : "started, not finished"}
+        {s.photosLaterAt ? ` · photos added later ${when(s.photosLaterAt)}` : ""}
+        {s.laterLinkSentAt ? ` · photo link emailed ${when(s.laterLinkSentAt)}` : ""}
+      </p>
+      {flags.length ? <p className="mt-2 text-sm font-semibold text-navy">{flags.join(" · ")}</p> : null}
+      {s.doneAt ? (
+        <dl className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+          {facts.map(([k, v]) => (
+            <div key={k} className="flex gap-2">
+              <dt className="text-muted">{k}:</dt>
+              <dd className="text-ink">{v || "Not given"}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {s.notes ? (
+        <p className="mt-2 whitespace-pre-wrap text-sm text-ink">
+          <span className="text-muted">Anything to know: </span>
+          {s.notes}
+        </p>
+      ) : null}
+      {n > 0 ? (
+        <LeadPhotos passcode={passcode} leadId={lead.id} count={n} />
+      ) : s.doneAt ? (
+        <p className="mt-2 text-sm text-muted">No photos uploaded.</p>
+      ) : null}
     </div>
   );
 }

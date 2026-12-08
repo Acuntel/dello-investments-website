@@ -83,4 +83,29 @@ export interface Lead {
   propertyType?: string;
   occupancy?: string;
   loanDue?: string;
+  // Step 2 (the 24-hour photo offer), added after Step 1 on the same lead.
+  // Missing on leads that never started it.
+  step2?: Step2;
+}
+
+export interface Step2 {
+  startedAt?: string;
+  doneAt?: string;
+  lang?: "en" | "es";
+  propertyType?: string;
+  beds?: string;
+  baths?: string;
+  condition?: string;
+  occupancy?: string;
+  listed?: string;
+  basement?: string;
+  timeline?: string;
+  bestTime?: string;
+  notes?: string;
+  videoCall?: boolean;
+  // Seller tapped or read "text photos to (312) 975-5557". A flag, nothing more.
+  mayText?: boolean;
+  photoCount?: number;
+  photosLaterAt?: string;
+  laterLinkSentAt?: string;
 }
