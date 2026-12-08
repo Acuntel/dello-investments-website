@@ -60,6 +60,7 @@ function downloadCsv(leads: Lead[]) {
     "Condition",
     "Who lives there",
     "Listed with agent",
+    "Wholesaler",
     "Basement",
     "Timeline",
     "Best time",
@@ -92,6 +93,7 @@ function downloadCsv(leads: Lead[]) {
       l.step2?.condition,
       l.step2?.occupancy,
       l.step2?.listed,
+      l.step2?.wholesaler,
       l.step2?.basement,
       l.step2?.timeline,
       l.step2?.bestTime,
@@ -263,6 +265,7 @@ function Step2Block({ lead, passcode }: { lead: Lead; passcode: string }) {
   if (!s?.startedAt && !s?.doneAt && !s?.laterLinkSentAt) return null;
   const flags = [
     s.listed === "Yes" && "⚠️ Listed with an agent",
+    s.wholesaler === "Yes" && "⚠️ Wholesaler",
     s.occupancy === "Tenants" && "Tenant-occupied",
     s.occupancy === "Other or unknown occupant" && "⚠️ Unknown occupant",
     s.timeline === "As soon as possible" && "Wants to sell ASAP",
@@ -275,6 +278,7 @@ function Step2Block({ lead, passcode }: { lead: Lead; passcode: string }) {
     ["Condition", s.condition],
     ["Who lives there", s.occupancy],
     ["Listed with an agent", s.listed],
+    ["Wholesaler", s.wholesaler],
     ["Basement", s.basement],
     ["Timeline", s.timeline],
     ["Best time to call", s.bestTime],

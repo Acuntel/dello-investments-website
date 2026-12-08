@@ -108,12 +108,6 @@ const DEFAULT_SEO: Record<string, SeoOverride> = {
     description:
       "Envíe unas fotos y reciba una oferta en efectivo por escrito en 24 horas. Sin cita, sin reparaciones, sin comisiones. Llame o escriba al (312) 975-5557.",
   },
-  "pl:home": {
-    title:
-      "Skup Domów w Chicago za Gotówkę | Oferta w 24 Godziny | Dello Investments",
-    description:
-      "Skup domów w Chicago, firma prowadzona przez kobiety. Uczciwe oferty w 24 godziny po obejrzeniu domu, finalizacja nawet w 7 dni. Każdy stan, wszystkie 77 dzielnic. Bez remontów, bez prowizji, bez kosztów zamknięcia (poza własnym prawnikiem).",
-  },
   "en:contact": {
     title: "Get Your Free Cash Offer | Dello Investments",
     description:
@@ -123,11 +117,6 @@ const DEFAULT_SEO: Record<string, SeoOverride> = {
     title: "Obtenga Su Oferta Gratis en Efectivo | Dello Investments",
     description:
       "Cuéntenos sobre su propiedad en Chicago, envíe unas fotos y reciba una oferta en efectivo por escrito en 24 horas. Sin cita. Llame o envíe texto al (312) 975-5557.",
-  },
-  "pl:contact": {
-    title: "Otrzymaj Bezpłatną Ofertę Gotówkową | Dello Investments",
-    description:
-      "Opowiedz nam o swojej nieruchomości w Chicago i otrzymaj uczciwą, pisemną ofertę w 24 godziny po obejrzeniu domu. Zadzwoń lub napisz: (312) 975-5557, otwarte 7 dni w tygodniu.",
   },
 };
 

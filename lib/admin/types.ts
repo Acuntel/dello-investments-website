@@ -54,7 +54,7 @@ export interface BusinessInfo {
 
 export interface Overrides {
   version: 1;
-  // Key = `${locale}:${pageKey}`, e.g. "en:home", "pl:contact".
+  // Key = `${locale}:${pageKey}`, e.g. "en:home", "es:contact".
   seo: Record<string, SeoOverride>;
   // Key = image id from IMAGES in defaults.ts.
   images: Record<string, ImageOverride>;
@@ -98,6 +98,7 @@ export interface Step2 {
   condition?: string;
   occupancy?: string;
   listed?: string;
+  wholesaler?: string;
   basement?: string;
   timeline?: string;
   bestTime?: string;

@@ -113,8 +113,8 @@ export const en: SiteDict = {
         body: "Call, text, or send the form, and a few basics about the house and your situation is all we need to get started.",
       },
       {
-        title: "We visit at your convenience",
-        body: "We do a quick walkthrough at your convenience, because as-is truly means as-is: no cleaning and no repairs.",
+        title: "Send a few photos",
+        body: "Snap some pictures with your phone, as-is: no cleaning and no repairs. No appointment needed. Prefer a visit? We can do a quick walkthrough at your convenience.",
       },
       {
         title: "Receive your cash offer in 24 hours",
@@ -291,6 +291,7 @@ export const en: SiteDict = {
     qOccupancy: "Is anyone living there?",
     occupancies: ["You", "Tenants", "Family", "Nobody (vacant)", "Other or unknown occupant"],
     qListed: "Is it listed with a real estate agent right now?",
+    qWholesaler: "Are you a wholesaler?",
     yesNo: ["Yes", "No"],
     qBasement: "Basement?",
     basements: ["Finished", "Unfinished", "None"],
@@ -307,7 +308,7 @@ export const en: SiteDict = {
     helpful:
       "Front of the house · Back of the house · Kitchen · Each bathroom · Basement · Furnace or boiler · Water heater · Electrical panel · Any damage (roof leaks, water stains, cracks)",
     phoneFine:
-      "Phone photos are fine. Please leave people out of the photos. Only our team sees your photos.",
+      "Just snap some pictures with your phone and try to keep people out of the photos. They will only be seen by our team.",
     upload: "Upload photos",
     uploading: "Uploading…",
     photoCount: "{n} of 15 photos added",

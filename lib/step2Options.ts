@@ -7,6 +7,7 @@ export const STEP2_OPTIONS = {
   condition: ["Move-in ready", "Needs some work", "Needs a lot of work", "Not livable"],
   occupancy: ["You", "Tenants", "Family", "Nobody (vacant)", "Other or unknown occupant"],
   listed: ["Yes", "No"],
+  wholesaler: ["Yes", "No"],
   basement: ["Finished", "Unfinished", "None"],
   timeline: ["As soon as possible", "30 days", "60 to 90 days", "Just looking at options"],
   bestTime: ["Morning", "Afternoon", "Evening", "Anytime"],

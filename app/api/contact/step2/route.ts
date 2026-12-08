@@ -106,6 +106,7 @@ export async function POST(req: NextRequest) {
             condition: pick("condition", body.condition),
             occupancy: pick("occupancy", body.occupancy),
             listed: pick("listed", body.listed),
+            wholesaler: pick("wholesaler", body.wholesaler),
             basement: pick("basement", body.basement),
             timeline: pick("timeline", body.timeline),
             bestTime: pick("bestTime", body.bestTime),

@@ -114,8 +114,8 @@ export const es: SiteDict = {
         body: "Llame, envíe un texto o llene el formulario, pues con algunos datos básicos de la casa y de su situación es suficiente para empezar.",
       },
       {
-        title: "La visitamos cuando le convenga",
-        body: "Hacemos un recorrido rápido cuando le convenga, porque tal como está significa exactamente eso: sin limpiar y sin reparar.",
+        title: "Mándenos unas fotos",
+        body: "Tome algunas fotos con su teléfono, tal como está: sin limpiar y sin reparar. No necesita cita. ¿Prefiere una visita? Hacemos un recorrido rápido cuando le convenga.",
       },
       {
         title: "Reciba su oferta en 24 horas",
@@ -294,6 +294,7 @@ export const es: SiteDict = {
     qOccupancy: "¿Alguien vive ahí?",
     occupancies: ["Usted", "Inquilinos", "Familia", "Nadie (vacía)", "Otra persona o desconocido"],
     qListed: "¿Está a la venta con un agente de bienes raíces ahora?",
+    qWholesaler: "¿Es usted wholesaler (mayorista de bienes raíces)?",
     yesNo: ["Sí", "No"],
     qBasement: "¿Sótano?",
     basements: ["Terminado", "Sin terminar", "No tiene"],
@@ -310,7 +311,7 @@ export const es: SiteDict = {
     helpful:
       "Frente de la casa · Parte de atrás · Cocina · Cada baño · Sótano · Calefacción o caldera · Calentador de agua · Panel eléctrico · Cualquier daño (goteras, manchas de agua, grietas)",
     phoneFine:
-      "Las fotos del teléfono están bien. Por favor, no incluya personas en las fotos. Solo nuestro equipo ve sus fotos.",
+      "Solo tome algunas fotos con su teléfono y trate de que no salgan personas. Solo nuestro equipo las verá.",
     upload: "Subir fotos",
     uploading: "Subiendo…",
     photoCount: "{n} de 15 fotos agregadas",
