@@ -78,9 +78,16 @@ function Cards({ items }: { items: { title: string; body: string[] }[] }) {
 
 // Cost tables in blog posts. Fits a phone screen: the label column wraps,
 // the price columns never break mid-number. Navy header like the hero bands.
-// Only short value cells stay on one line; sentence-length answers wrap.
-const isShortCell = (cell: string) =>
-  cell.replace(/<[^>]+>/g, "").length <= 24;
+// Only short NUMBER cells stay on one line ("$220,000", "$150 to $400",
+// "After 120 days"); words wrap. Short word cells like "Start of the court
+// case" used to be kept on one line too, which pushed 3-column tables off a
+// phone screen.
+const isShortCell = (cell: string) => {
+  const text = cell.replace(/<[^>]+>/g, "").trim();
+  return (
+    text.length <= 24 && /\d/.test(text) && text.split(/\s+/).length <= 3
+  );
+};
 
 function Table({
   head,
